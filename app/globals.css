@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
+/*
+  x.xuno design system.
+  Two themes share one set of semantic tokens. "Flipping" tokens are redefined
+  under .dark; "constant" tokens (brand, night, status colors) stay fixed.
+
+  Key idea: `night` is the constant deep-green used for dark surfaces & gradients,
+  while `forest` is a *text* token that flips to light mint in dark mode. This lets
+  headings adapt without breaking the dark hero cards.
+*/
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* flipping — light */
+  --bg: #f1f5f3;
+  --surface: #ffffff;
+  --surface-2: #e9f0ec;
+  --ink: #0d2a20;
+  --muted: #5a7268;
+  --faint: #8aa093;
+  --line: #e1ebe5;
+  --forest: #06281c; /* heading / on-tint text */
+  --brand-soft: #d6f7ea;
+  --brand-softer: #effbf6;
+  --brand-strong: #04966a;
+
+  /* constants */
+  --brand: #07b675;
+  --night: #06281c;
+  --night-2: #0c4030;
+  --night-3: #041a12;
+  --gold: #e8b339;
+  --positive: #07b675;
+  --negative: #e5484d;
+  --warning: #f5a524;
+  --info: #3b82f6;
+
+  --shadow-color: 6, 40, 28;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* flipping — dark */
+  --bg: #070b09;
+  --surface: #121a16;
+  --surface-2: #1b2620;
+  --ink: #e8f1ec;
+  --muted: #92a89d;
+  --faint: #61756b;
+  --line: #25322b;
+  --forest: #d8f0e5;
+  --brand-soft: #123828;
+  --brand-softer: #0e2a1f;
+  --brand-strong: #38d49e;
+
+  --night: #0a1d16;
+  --night-2: #103a2b;
+  --night-3: #06120d;
+
+  --shadow-color: 0, 0, 0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-forest: var(--forest);
+
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-softer: var(--brand-softer);
+
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-3: var(--night-3);
+
+  --color-gold: var(--gold);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-xl2: 1.75rem;
+
+  --shadow-card: 0 1px 2px rgba(var(--shadow-color), 0.04),
+    0 10px 30px -14px rgba(var(--shadow-color), 0.14);
+  --shadow-pop: 0 16px 50px -16px rgba(var(--shadow-color), 0.34);
+  --shadow-glow: 0 0 0 4px rgba(7, 182, 117, 0.16);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0px);
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
   }
 }
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  animation: shimmer 1.4s infinite;
+}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.app-shell {
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+  min-height: 100dvh;
+  position: relative;
+}
+
+/* Signature deep-green gradient used on hero surfaces (constant in both themes) */
+.grain-forest {
+  background-color: var(--night);
+  background-image:
+    radial-gradient(110% 80% at 85% -10%, rgba(7, 182, 117, 0.22) 0%, transparent 55%),
+    radial-gradient(120% 120% at 0% 0%, var(--night-2) 0%, var(--night) 52%, var(--night-3) 100%);
 }
