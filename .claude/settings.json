@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//tmp/**)",
+      "Read(//private/tmp/**)",
+      "Bash(pkill -f \"Brave Browser\")",
+      "Bash('/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' --headless=new --disable-gpu --hide-scrollbars --remote-debugging-port=9222 --user-data-dir=/tmp/xwise-brave2 about:blank)",
+      "Bash(node scripts/shot.mjs 9222)",
+      "Bash(SERWIST_SUPPRESS_TURBOPACK_WARNING=1 pnpm build)"
+    ]
+  }
+}
